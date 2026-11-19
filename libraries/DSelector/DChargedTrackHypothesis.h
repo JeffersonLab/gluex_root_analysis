@@ -454,8 +454,7 @@ inline void DChargedTrackHypothesis::Setup_Branches(void)
 	dBranch_Single_FCAL_Energy = dTreeInterface->Get_Branch(locBranchName);
 
 	locBranchName = "PIMUFeatures__FCAL_NumBlocks";
-	dBranch_Single_FCAL_Energy = dTreeInterface->Get_Branch(locBranchName);
-	std::cout << "finish set up branches" << std::endl;
+	dBranch_Single_FCAL_NumBlocks = dTreeInterface->Get_Branch(locBranchName);
 
 }
 
