@@ -119,7 +119,7 @@ class DChargedTrackHypothesis : public DKinematicData
 		Float_t Get_Single_FCAL_Energy(void) const;
 		Float_t Get_Single_FCAL_NumBlocks(void) const;
 
-
+		Bool_t Get_Chamber6_FID(void) const;
 
 	private:
 		DChargedTrackHypothesis(void); //Cannot call default constructor!
@@ -217,6 +217,8 @@ class DChargedTrackHypothesis : public DKinematicData
 		TBranch* dBranch_Single_FCAL_DOCA;
 		TBranch* dBranch_Single_FCAL_Energy;
 		TBranch* dBranch_Single_FCAL_NumBlocks;
+
+		TBranch* dBranch_Chamber6_FID;
 
 		const Float_t DIRC_BAR_Y[48] = { 
 -10.9715 , -14.4865 , -18.0015 , -21.5165 , -25.0315 , -28.5465 , -32.0615 , -35.5765 , -39.0915 , -42.6065 , -46.1215 , -49.6365 , -62.4417 , -65.9567 , -69.4717 , -72.9867 , -76.5017 , -80.0167 , -83.5317 , -87.0467 , -90.5617 , -94.0767 , -97.5917 , -101.107 , 10.528 , 14.043 , 17.558 , 21.073 , 24.588 , 28.103 , 31.618 , 35.133 , 38.648 , 42.163 , 45.678 , 49.193 , 62.0265 , 65.5415 , 69.0565 , 72.5715 , 76.0865 , 79.6015 , 83.1165 , 86.6315 , 90.1465 , 93.6615 , 97.1765 , 100.691};
@@ -455,6 +457,9 @@ inline void DChargedTrackHypothesis::Setup_Branches(void)
 
 	locBranchName = "PIMUFeatures__FCAL_NumBlocks";
 	dBranch_Single_FCAL_NumBlocks = dTreeInterface->Get_Branch(locBranchName);
+
+	locBranchName = "PIMUFeatures__Chamber6_FID";
+	dBranch_Chamber6_FID = dTreeInterface->Get_Branch(locBranchName);
 
 }
 
@@ -927,6 +932,10 @@ inline Float_t DChargedTrackHypothesis::Get_Single_FCAL_Energy(void) const
 inline Float_t DChargedTrackHypothesis::Get_Single_FCAL_NumBlocks(void) const
 {
 	return((Float_t*)dBranch_Single_FCAL_NumBlocks->GetAddress())[dMeasuredArrayIndex];
+}
+inline Bool_t DChargedTrackHypothesis::Get_Chamber6_FID(void) const
+{
+	return((Float_t*)dBranch_Chamber6_FID->GetAddress())[dMeasuredArrayIndex];
 }
 #endif //DChargedTrackHypothesis_h
 
